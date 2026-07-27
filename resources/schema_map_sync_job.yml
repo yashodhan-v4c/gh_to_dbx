@@ -1,0 +1,40 @@
+resources:
+  jobs:
+    schema_map_sync_job:
+      name: schema_map_sync_job
+
+      # Job-level parameters, read inside the notebook via dbutils.widgets.get.
+      # NOTE: Databricks does not allow mixing job-level `parameters` with
+      # task-level `base_parameters` in the same job — keep everything here.
+      parameters:
+        - name: git_ref
+          default: main
+        - name: git_url
+          default: ${var.git_url}
+        - name: repo_schema_map_path
+          default: ${var.repo_schema_map_path}
+        - name: volume_target_path
+          default: ${var.volume_target_path}
+
+      tasks:
+        - task_key: sync_schema_map
+          job_cluster_key: sync_job_cluster
+          notebook_task:
+            notebook_path: ../src/notebooks/sync_schema_map.py
+            base_parameters:
+              git_ref: '{{job.parameters.git_ref}}'
+              git_url: '{{job.parameters.git_url}}'
+              repo_schema_map_path: '{{job.parameters.repo_schema_map_path}}'
+              volume_target_path: '{{job.parameters.volume_target_path}}'
+
+      job_clusters:
+        - job_cluster_key: sync_job_cluster
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_DS3_v2   # PLACEHOLDER — pick a node type valid for your cloud
+            num_workers: 0                  # single-node cluster; this task does no distributed work
+            data_security_mode: SINGLE_USER
+
+      email_notifications:
+        on_failure:
+          - PLACEHOLDER_EMAIL@example.com

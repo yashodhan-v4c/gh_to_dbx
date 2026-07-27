@@ -1,0 +1,42 @@
+name: Sync schema_map.json to Databricks Volume
+
+# Fires when a PR targeting main is closed. The job itself only proceeds
+# if it was actually merged (not just closed) — see the `if:` guard below.
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths:
+      - 'schema_map.json'   # static path per project convention — update if it ever moves
+
+jobs:
+  deploy-and-sync:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    # POC auth: PAT stored as repo secrets. Swap for OIDC/service-principal
+    # auth before this goes anywhere near production.
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+    steps:
+      - name: Checkout (bundle definition lives here)
+        uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate bundle
+        run: databricks bundle validate -t dev
+
+      - name: Deploy bundle
+        run: databricks bundle deploy -t dev
+
+      - name: Run schema_map sync job
+        run: |
+          databricks bundle run schema_map_sync_job -t dev \
+            --params git_ref=${{ github.event.pull_request.merge_commit_sha }}
+        # git_url / repo_schema_map_path / volume_target_path fall back to the
+        # bundle's variable defaults set in databricks.yml. Override here too
+        # with extra --params key=value if you want the workflow to control them.

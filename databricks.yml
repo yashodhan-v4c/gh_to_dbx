@@ -1,0 +1,35 @@
+bundle:
+  name: schema-map-sync
+
+# ---------------------------------------------------------------------------
+# Bundle-wide variables. Override per-target below, or via `--var` on the CLI.
+# PLACEHOLDER values marked clearly — fill in before first deploy.
+# ---------------------------------------------------------------------------
+variables:
+  volume_target_path:
+    description: >
+      Full path (inside a Unity Catalog volume) where schema_map.json should
+      be written. PLACEHOLDER — replace catalog/schema/volume before deploying.
+    default: /Volumes/CATALOG_PLACEHOLDER/SCHEMA_PLACEHOLDER/VOLUME_PLACEHOLDER/schema_map.json
+
+  repo_schema_map_path:
+    description: >
+      Fixed, static path to schema_map.json inside the source repo (relative
+      to repo root). Update if the file ever moves.
+    default: schema_map.json
+
+  git_url:
+    description: HTTPS clone URL of the source repo.
+    default: PLACEHOLDER_GIT_URL
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      # PLACEHOLDER — set your dev workspace host, or rely on the CLI profile
+      # / DATABRICKS_HOST env var used by GitHub Actions.
+      host: PLACEHOLDER_DATABRICKS_HOST
