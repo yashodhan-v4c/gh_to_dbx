@@ -31,10 +31,17 @@ resources:
         - job_cluster_key: sync_job_cluster
           new_cluster:
             spark_version: 15.4.x-scala2.12
-            node_type_id: Standard_DS3_v2   # PLACEHOLDER — pick a node type valid for your cloud
+            node_type_id: i3.xlarge         # AWS workspace (dbc-*.cloud.databricks.com)
             num_workers: 0                  # single-node cluster; this task does no distributed work
             data_security_mode: SINGLE_USER
+            # num_workers: 0 alone isn't enough — Spark needs to be told to run
+            # driver-only, otherwise the cluster waits for executors that never come.
+            spark_conf:
+              spark.master: 'local[*]'
+              spark.databricks.cluster.profile: singleNode
+            custom_tags:
+              ResourceClass: SingleNode
 
       email_notifications:
         on_failure:
-          - PLACEHOLDER_EMAIL@example.com
+          - yashodhan.s.talekar@v4c.ai

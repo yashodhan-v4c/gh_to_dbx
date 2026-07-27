@@ -3,14 +3,14 @@ bundle:
 
 # ---------------------------------------------------------------------------
 # Bundle-wide variables. Override per-target below, or via `--var` on the CLI.
-# PLACEHOLDER values marked clearly — fill in before first deploy.
 # ---------------------------------------------------------------------------
 variables:
   volume_target_path:
     description: >
       Full path (inside a Unity Catalog volume) where schema_map.json should
-      be written. PLACEHOLDER — replace catalog/schema/volume before deploying.
-    default: /Volumes/CATALOG_PLACEHOLDER/SCHEMA_PLACEHOLDER/VOLUME_PLACEHOLDER/schema_map.json
+      be written. Catalog/schema/volume follow the existing everpure_poc
+      convention — confirm the volume exists before the first run.
+    default: /Volumes/everpure_poc/razor/landing/schema_map.json
 
   repo_schema_map_path:
     description: >
@@ -19,8 +19,10 @@ variables:
     default: schema_map.json
 
   git_url:
-    description: HTTPS clone URL of the source repo.
-    default: PLACEHOLDER_GIT_URL
+    description: >
+      HTTPS clone URL of the source repo. Public repo, so the notebook's
+      clone needs no credentials.
+    default: https://github.com/yashodhan-v4c/gh_to_dbx.git
 
 include:
   - resources/*.yml
@@ -30,6 +32,6 @@ targets:
     mode: development
     default: true
     workspace:
-      # PLACEHOLDER — set your dev workspace host, or rely on the CLI profile
-      # / DATABRICKS_HOST env var used by GitHub Actions.
-      host: PLACEHOLDER_DATABRICKS_HOST
+      # Matches the `yashodhan` CLI profile in ~/.databrickscfg. GitHub Actions
+      # supplies the same value via the DATABRICKS_HOST secret.
+      host: https://dbc-ab15121f-9c5f.cloud.databricks.com
