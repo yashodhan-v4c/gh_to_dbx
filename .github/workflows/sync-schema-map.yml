@@ -7,7 +7,10 @@ on:
     types: [closed]
     branches: [main]
     paths:
-      - 'schema_map.json'   # static path per project convention — update if it ever moves
+      # Must stay in sync with `repo_schema_map_path` in databricks.yml. This is
+      # an exact path match, not a basename — a mismatch means no run at all,
+      # with no error anywhere.
+      - 'schemas/schema_map.json'
 
 jobs:
   deploy-and-sync:

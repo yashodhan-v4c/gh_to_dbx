@@ -1,0 +1,114 @@
+{
+  "100000103": {
+    "element_field": "apartments",
+    "element_message": "pure.protobuf.phonehome.transfer.fa.apartment.v1.Apartment",
+    "kind": "BATCH",
+    "message": "pure.protobuf.phonehome.transfer.fa.apartment.v1.ApartmentBatch",
+    "table": "apartment",
+    "version": "v1"
+  },
+  "100000154": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.controller.v2.Controller",
+    "table": "controller",
+    "version": "v2"
+  },
+  "100000156": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.controller.v3.Controller",
+    "table": "controller",
+    "version": "v3"
+  },
+  "100000180": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v2.Array",
+    "table": "array",
+    "version": "v2"
+  },
+  "100000259": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v3.Array",
+    "table": "array",
+    "version": "v3"
+  },
+  "100000266": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v4.Array",
+    "table": "array",
+    "version": "v4"
+  },
+  "100000267": {
+    "element_field": "arrays",
+    "element_message": "pure.protobuf.phonehome.transfer.fa.array.v4.Array",
+    "kind": "BATCH",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v4.ArrayBatch",
+    "table": "array",
+    "version": "v4"
+  },
+  "100000383": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.controller.v4.Controller",
+    "table": "controller",
+    "version": "v4"
+  },
+  "100000400": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v5.Array",
+    "table": "array",
+    "version": "v5"
+  },
+  "100000402": {
+    "element_field": "arrays",
+    "element_message": "pure.protobuf.phonehome.transfer.fa.array.v5.Array",
+    "kind": "BATCH",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v5.ArrayBatch",
+    "table": "array",
+    "version": "v5"
+  },
+  "100000403": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.apartment.v2.Apartment",
+    "table": "apartment",
+    "version": "v2"
+  },
+  "100000404": {
+    "element_field": "apartments",
+    "element_message": "pure.protobuf.phonehome.transfer.fa.apartment.v2.Apartment",
+    "kind": "BATCH",
+    "message": "pure.protobuf.phonehome.transfer.fa.apartment.v2.ApartmentBatch",
+    "table": "apartment",
+    "version": "v2"
+  },
+  "100000426": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v6.Array",
+    "table": "array",
+    "version": "v6"
+  },
+  "100000428": {
+    "element_field": "arrays",
+    "element_message": "pure.protobuf.phonehome.transfer.fa.array.v6.Array",
+    "kind": "BATCH",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v6.ArrayBatch",
+    "table": "array",
+    "version": "v6"
+  },
+  "17": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.array.v1.Array",
+    "table": "array",
+    "version": "v1"
+  },
+  "23": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.controller.v1.Controller",
+    "table": "controller",
+    "version": "v1"
+  },
+  "43": {
+    "kind": "FULLSTATE",
+    "message": "pure.protobuf.phonehome.transfer.fa.apartment.v1.Apartment",
+    "table": "apartment",
+    "version": "v1"
+  }
+}

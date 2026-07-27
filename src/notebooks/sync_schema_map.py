@@ -12,7 +12,7 @@
 
 dbutils.widgets.text("git_url", "", "Git URL")
 dbutils.widgets.text("git_ref", "main", "Git ref (branch or commit SHA)")
-dbutils.widgets.text("repo_schema_map_path", "schema_map.json", "Path to schema_map.json in repo")
+dbutils.widgets.text("repo_schema_map_path", "schemas/schema_map.json", "Path to schema_map.json in repo")
 dbutils.widgets.text("volume_target_path", "", "Destination path in UC volume")
 
 git_url = dbutils.widgets.get("git_url")

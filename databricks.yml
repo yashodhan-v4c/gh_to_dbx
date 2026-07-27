@@ -15,8 +15,10 @@ variables:
   repo_schema_map_path:
     description: >
       Fixed, static path to schema_map.json inside the source repo (relative
-      to repo root). Update if the file ever moves.
-    default: schema_map.json
+      to repo root). If this moves, update the `paths:` filter in
+      .github/workflows/sync-schema-map.yml to match, or the workflow will
+      silently stop firing.
+    default: schemas/schema_map.json
 
   git_url:
     description: >
